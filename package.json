@@ -1,6 +1,6 @@
 {
   "name": "@wefterjs/share",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -18,7 +18,7 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@wefterjs/core": "link:../../Wefter/packages/core"
+    "@wefterjs/core": "^0.0.1"
   },
   "devDependencies": {
     "typescript": "^5.6.0"
