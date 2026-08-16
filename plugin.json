@@ -1,0 +1,10 @@
+{
+  "name": "share",
+  "permissions": {
+    "android": [],
+    "ios": {}
+  },
+  "methods": ["share", "canShare"],
+  "hooks": [],
+  "events": []
+}
