@@ -1,9 +1,6 @@
 import Foundation
 import UIKit
 
-// Never force-unwrap (!) or directly subscript a dictionary/array in here — Swift traps
-// (force-unwrap, out-of-bounds) crash the whole app and can't be caught the way a thrown
-// WefterError can. Use guard let / optional chaining / safe subscripting throughout.
 final class SharePlugin: WefterPlugin {
 
     // @WefterMethod
@@ -44,7 +41,6 @@ final class SharePlugin: WefterPlugin {
                 self.resolve(callback, data: ["completed": completed])
             }
 
-            // iPad popover anchor
             if let popover = activityVC.popoverPresentationController {
                 popover.sourceView = rootVC.view
                 popover.sourceRect = CGRect(
@@ -61,7 +57,6 @@ final class SharePlugin: WefterPlugin {
 
     // @WefterMethod
     func canShare(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
-        // iOS always supports the native share sheet
         resolve(callback, data: ["value": true])
     }
 }
