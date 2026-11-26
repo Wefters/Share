@@ -60,11 +60,7 @@ Resolves with `{ completed: boolean }`.
 ```ts
 import { Share } from "@wefterjs/share";
 
-export async function shareArticle(article: {
-  title: string;
-  summary: string;
-  url: string;
-}): Promise<void> {
+export async function shareArticle(article: { title: string; summary: string; url: string }): Promise<void> {
   const { value: canShare } = await Share.canShare();
   if (!canShare) {
     alert("Sharing is not available on this device.");

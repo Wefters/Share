@@ -14,12 +14,14 @@ import androidx.core.content.ContextCompat
 import java.util.concurrent.atomic.AtomicInteger
 import org.json.JSONObject
 
+/** Opens the Android share chooser. */
 class SharePlugin(context: Context, dispatcher: BridgeDispatcher) :
         WefterPlugin(context, dispatcher) {
 
     private val activity: Activity?
         get() = context as? Activity
 
+    /** Shares the given title, text and URL through the chooser, titled with `dialogTitle`. */
     @WefterMethod
     fun share(payload: JSONObject, callback: (Result<Any>) -> Unit) {
         val act = activity
@@ -66,6 +68,10 @@ class SharePlugin(context: Context, dispatcher: BridgeDispatcher) :
         }
     }
 
+    /**
+     * Opens the chooser and reports whether a target was picked. A picked target is reported by a one-off
+     * broadcast; returning to the app without one means the chooser was dismissed.
+     */
     private fun launchChooserTrackingCompletion(
             act: Activity,
             shareIntent: Intent,
@@ -80,6 +86,7 @@ class SharePlugin(context: Context, dispatcher: BridgeDispatcher) :
         lateinit var chosenReceiver: BroadcastReceiver
         lateinit var lifecycleCallbacks: Application.ActivityLifecycleCallbacks
 
+        /** Reports the outcome once and stops listening. */
         fun settle(completed: Boolean) {
             if (settled) return
             settled = true
@@ -142,6 +149,7 @@ class SharePlugin(context: Context, dispatcher: BridgeDispatcher) :
         }
     }
 
+    /** Whether any installed app can receive shared text. */
     @WefterMethod
     fun canShare(payload: JSONObject, callback: (Result<Any>) -> Unit) {
         try {

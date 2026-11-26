@@ -1,8 +1,10 @@
 import Foundation
 import UIKit
 
+/// Presents the system share sheet (`UIActivityViewController`).
 final class SharePlugin: WefterPlugin {
 
+    /// Shares the given title, text and URL, and reports whether the user completed the share.
     // @WefterMethod
     func share(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
         let title = payload["title"] as? String
@@ -55,6 +57,7 @@ final class SharePlugin: WefterPlugin {
         }
     }
 
+    /// Sharing is always available on iOS.
     // @WefterMethod
     func canShare(payload: [String: Any], callback: @escaping (Result<Any, Error>) -> Void) throws {
         resolve(callback, data: ["value": true])
