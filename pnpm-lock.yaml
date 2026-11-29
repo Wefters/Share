@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@wefterjs/core':
-        specifier: ^0.0.1
-        version: 0.0.1
+        specifier: ^1.0.0
+        version: 1.0.0
     devDependencies:
       typescript:
         specifier: ^5.6.0
@@ -18,8 +18,8 @@ importers:
 
 packages:
 
-  '@wefterjs/core@0.0.1':
-    resolution: {integrity: sha512-LBbZDFzy7yg22MkJjFYc7jOjuhYMHTdm3fQff/ZJoYdVJsBDFvghhQO1phRcPbsrsEQ7k2/a05BUbg85f9oeXw==}
+  '@wefterjs/core@1.0.0':
+    resolution: {integrity: sha512-aLmUBASVs3pHc6JuzldO207AQXvVnYMcdN9yzZMwWP2+pyskPoJbf6/7EV4iLbPPrRmQk3kNQGcan439RKdJ7Q==}
 
   typescript@5.9.3:
     resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
@@ -28,6 +28,6 @@ packages:
 
 snapshots:
 
-  '@wefterjs/core@0.0.1': {}
+  '@wefterjs/core@1.0.0': {}
 
   typescript@5.9.3: {}

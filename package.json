@@ -18,9 +18,20 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@wefterjs/core": "^0.0.1"
+    "@wefterjs/core": "^1.0.0"
   },
   "devDependencies": {
     "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wefters/Plugins.git",
+    "directory": "Share"
+  },
+  "license": "MIT",
+  "author": "Sandip Ghimire",
+  "homepage": "https://github.com/Wefters/Plugins#readme",
+  "bugs": {
+    "url": "https://github.com/Wefters/Plugins/issues"
   }
 }
